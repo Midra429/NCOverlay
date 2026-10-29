@@ -24,7 +24,7 @@
     "@heroui/react": "2.8.10",
     "@icons-pack/react-simple-icons": "^13.15.1",
     "@internationalized/date": "^3.12.4",
-    "@midra/nco-utils": "^1.4.7",
+    "@midra/nco-utils": "^1.4.8",
     "@videojs/react": "10.0.0-beta.32",
     "@webext-core/messaging": "3.0.3",
     "@wxt-dev/is-background": "^1.0.1",
@@ -33,10 +33,10 @@
     "colord": "^2.10.0",
     "deepmerge": "^4.3.1",
     "fast-deep-equal": "^3.1.3",
-    "filesize": "^11.0.26",
+    "filesize": "^11.0.29",
     "framer-motion": "^13.5.1",
     "hotkeys-js": "^4.0.8",
-    "lucide-react": "^1.59.0",
+    "lucide-react": "^1.63.0",
     "nanoid": "^6.0.2",
     "nanoid-dictionary": "^5.0.0",
     "react": "^19.3.1",
@@ -46,7 +46,7 @@
     "react-virtuoso": "^4.18.19"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.15",
+    "@biomejs/biome": "^2.6.4",
     "@rolldown/plugin-babel": "^0.2.4",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/nanoid-dictionary": "^4.2.3",
@@ -56,11 +56,11 @@
     "@wxt-dev/auto-icons": "^1.1.2",
     "@wxt-dev/module-react": "^1.2.2",
     "babel-plugin-react-compiler": "^1.0.0",
-    "postcss": "^8.5.31",
+    "postcss": "^8.5.32",
     "publish-browser-extension": "^6.2.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "utility-types": "^3.11.0",
-    "wxt": "^0.21.4"
+    "wxt": "^0.21.5"
   }
 }
