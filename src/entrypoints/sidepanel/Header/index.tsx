@@ -36,12 +36,12 @@ export function Header() {
   }
 
   return (
-    <div className="w-full border-foreground-200 border-b-1 bg-content1">
+    <div className="border-foreground-200 bg-content1 w-full border-b-1">
       <div
         className={cn(
           'flex flex-row items-center justify-between',
           'p-2',
-          'font-semibold text-medium'
+          'text-medium font-semibold'
         )}
       >
         <div className="flex flex-row items-center">

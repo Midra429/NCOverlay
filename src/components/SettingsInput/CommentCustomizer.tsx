@@ -96,7 +96,7 @@ export function Input(props: Omit<Props, 'inputType'>) {
         <div className="flex flex-col gap-2 p-2">
           {COMMENT_CUSTOMIZE_TARGET_KEYS.map((key) => (
             <PanelItem key={key} className="flex flex-col gap-2 p-2">
-              <h2 className="font-bold text-small">{SOURCE_NAMES[key]}</h2>
+              <h2 className="text-small font-bold">{SOURCE_NAMES[key]}</h2>
 
               <Divider orientation="horizontal" />
 

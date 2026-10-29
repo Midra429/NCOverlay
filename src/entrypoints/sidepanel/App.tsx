@@ -7,7 +7,7 @@ import { Header } from './Header'
 function App() {
   return (
     <Layout className="h-screen w-screen overflow-hidden">
-      <div className="flex size-full flex-col bg-content1 text-small">
+      <div className="bg-content1 text-small flex size-full flex-col">
         <Header />
 
         <CommentList />

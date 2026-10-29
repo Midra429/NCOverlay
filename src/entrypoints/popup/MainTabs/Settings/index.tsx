@@ -53,7 +53,7 @@ const accordionItemInfo = (
   >
     <div className="flex flex-col gap-1 py-2">
       <div className="flex flex-row items-center justify-between">
-        <div className="flex flex-row items-center gap-2 text-medium">
+        <div className="text-medium flex flex-row items-center gap-2">
           <Image
             className="select-none"
             radius="none"
@@ -66,7 +66,7 @@ const accordionItemInfo = (
           <span className="font-bold">{name}</span>
 
           <Link
-            className="text-[length:inherit] text-foreground-500 dark:text-foreground-600"
+            className="text-foreground-500 dark:text-foreground-600 text-[length:inherit]"
             underline="hover"
             href={`${GITHUB_URL}/releases/tag/v${version}`}
             isExternal
@@ -223,13 +223,13 @@ export function Settings() {
         base: cn(
           'overflow-hidden',
           'data-[open=true]:overflow-visible',
-          'border-1 border-foreground-200 p-0! shadow-none!',
+          'border-foreground-200 border-1 p-0! shadow-none!',
           '*:px-3'
         ),
         heading: cn(
           'sticky top-0 z-20',
           'gap-0',
-          '-mb-px rounded-t-medium',
+          'rounded-t-medium -mb-px',
           'border-foreground-200 border-b-1',
           'bg-content1'
         ),

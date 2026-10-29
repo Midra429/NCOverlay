@@ -77,7 +77,7 @@ export function SubtitleDetail({ title, subtitle, ref }: SubtitleDetailProps) {
       {isLoading ? (
         <Spinner size="sm" color="primary" />
       ) : (
-        <span className="my-0.5 text-foreground-500 text-tiny">
+        <span className="text-foreground-500 text-tiny my-0.5">
           放送時間がありません
         </span>
       )}

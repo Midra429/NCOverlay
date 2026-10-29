@@ -52,7 +52,7 @@ export function Header() {
           'p-2',
           'border-foreground-200 border-b-1',
           'bg-content1',
-          'font-semibold text-medium'
+          'text-medium font-semibold'
         )}
       >
         <div className="flex flex-row items-center">

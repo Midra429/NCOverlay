@@ -7,8 +7,8 @@ const programIcon = tv({
     'relative -top-[0.5px]',
     'inline-flex items-center justify-center',
     'mr-0.5 size-[calc(1em+3px)]',
-    'select-none rounded-xs',
-    'font-normal text-[calc(1em-1px)]',
+    'rounded-xs select-none',
+    'text-[calc(1em-1px)] font-normal',
     'text-white dark:text-black',
   ],
   variants: {

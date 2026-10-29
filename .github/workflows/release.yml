@@ -8,7 +8,7 @@ on:
         required: true
         type: choice
         default: "patch"
-        options: [major, minor, patch, none]
+        options: [ major, minor, patch, none ]
       submit_chrome:
         description: "Chrome Web Store"
         type: boolean

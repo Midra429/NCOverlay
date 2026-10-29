@@ -84,7 +84,7 @@ export function Modal(props: ModalProps) {
               </HeroUIModalHeader>
             )}
 
-            <HeroUIModalBody className="max-h-full gap-0 overflow-auto bg-background">
+            <HeroUIModalBody className="bg-background max-h-full gap-0 overflow-auto">
               {props.children}
             </HeroUIModalBody>
 

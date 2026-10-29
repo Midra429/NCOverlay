@@ -183,12 +183,12 @@ function ColorPickerPopover(props: ColorPickerProps) {
 
   return (
     <div className="flex flex-col gap-2 p-2">
-      <div className="flex select-none flex-col gap-1">
+      <div className="flex flex-col gap-1 select-none">
         {/* Saturation, Value */}
         <div
           className={cn(
             'relative',
-            'border-1 border-divider',
+            'border-divider border-1',
             'rounded-md',
             'overflow-hidden'
           )}
@@ -235,7 +235,7 @@ function ColorPickerPopover(props: ColorPickerProps) {
         <div
           className={cn(
             'relative',
-            'border-1 border-divider',
+            'border-divider border-1',
             'rounded-md',
             'overflow-hidden'
           )}
@@ -281,7 +281,7 @@ function ColorPickerPopover(props: ColorPickerProps) {
           <div
             className={cn(
               'relative',
-              'border-1 border-divider',
+              'border-divider border-1',
               'rounded-md',
               'overflow-hidden'
             )}
@@ -334,7 +334,7 @@ function ColorPickerPopover(props: ColorPickerProps) {
                 key={idx}
                 className={cn(
                   'aspect-square',
-                  'border-1 border-divider',
+                  'border-divider border-1',
                   'rounded-sm',
                   'cursor-pointer'
                 )}
@@ -384,7 +384,7 @@ function ColorPickerPopover(props: ColorPickerProps) {
           isIconOnly
           onPress={() => onTextChange(props.defaultHex)}
         >
-          <RotateCcwIcon className="size-3.5 text-foreground-700" />
+          <RotateCcwIcon className="text-foreground-700 size-3.5" />
         </Button>
       </div>
     </div>
@@ -412,7 +412,7 @@ export function ColorPicker(props: ColorPickerProps) {
         <div
           className={cn(
             'relative h-8 w-20',
-            'border-1 border-foreground-200 hover:border-default-400',
+            'border-foreground-200 hover:border-default-400 border-1',
             'rounded-small',
             'overflow-hidden',
             'transition-[border-color] duration-150!',

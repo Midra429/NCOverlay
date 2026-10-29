@@ -33,7 +33,7 @@ const QUICKPANEL_ITEMS = QUICKPANEL_ITEM_KEYS.map((key) => {
 export function QuickPanel() {
   return (
     <div className="flex h-full flex-col">
-      <div className="flex flex-row border-foreground-200 border-b-1 bg-content1">
+      <div className="border-foreground-200 bg-content1 flex flex-row border-b-1">
         <ReloadButton />
 
         <Divider orientation="vertical" />

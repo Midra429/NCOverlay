@@ -30,7 +30,7 @@ export function MarkerButton({
   return (
     <Tooltip content={label}>
       <Button
-        className="min-w-0 text-small"
+        className="text-small min-w-0"
         variant="flat"
         size="sm"
         fullWidth

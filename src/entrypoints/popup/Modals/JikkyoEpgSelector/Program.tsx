@@ -45,7 +45,7 @@ export function ProgramContent({ program, bgColor }: ProgramContentProps) {
       )}
     >
       <div
-        className={cn('flex flex-col gap-1', 'break-all text-mini')}
+        className={cn('flex flex-col gap-1', 'text-mini break-all')}
         title={program.description || program.title}
       >
         <span className="flex items-start gap-1">
@@ -91,7 +91,7 @@ export function ProgramContent({ program, bgColor }: ProgramContentProps) {
         </span>
 
         {/* 概要 */}
-        <span className="px-1 text-foreground-500 dark:text-foreground-600">
+        <span className="text-foreground-500 dark:text-foreground-600 px-1">
           {program.description}
         </span>
       </div>
@@ -245,7 +245,7 @@ export function Programs({ data }: ProgramsProps) {
 
   return (
     <div
-      className="flex shrink-0 flex-row overflow-hidden bg-content3"
+      className="bg-content3 flex shrink-0 flex-row overflow-hidden"
       style={{ maxHeight: ROW_HEIGHT * 24 }}
     >
       {contents.map((content) => (

@@ -61,7 +61,7 @@ export function Input(props: Omit<Props, 'inputType'>) {
       {props.description && (
         <span
           className={cn(
-            'mb-2 whitespace-pre-wrap text-tiny',
+            'text-tiny mb-2 whitespace-pre-wrap',
             'text-foreground-500 dark:text-foreground-600'
           )}
         >

@@ -34,7 +34,7 @@ export function IconLink({ Icon, title, ...props }: IconLinkProps) {
             : () => webext.tabs.create({ url: props.href })
         }
       >
-        <Icon className="size-5 text-foreground-700" />
+        <Icon className="text-foreground-700 size-5" />
       </Button>
     </Tooltip>
   )

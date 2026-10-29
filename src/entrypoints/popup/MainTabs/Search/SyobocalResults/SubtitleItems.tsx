@@ -62,13 +62,13 @@ function SubtitleItem({ title, subtitle, onClick, ref }: SubtitleItemProps) {
         )}
         onClick={onClick}
       >
-        <div className="flex flex-row gap-1.5 text-tiny">
-          <span className="shrink-0 text-foreground-500 dark:text-foreground-600">
+        <div className="text-tiny flex flex-row gap-1.5">
+          <span className="text-foreground-500 dark:text-foreground-600 shrink-0">
             #{subtitle[0]}
           </span>
 
           <span
-            className="line-clamp-2 break-all font-semibold"
+            className="line-clamp-2 font-semibold break-all"
             title={overflow ? subtitle[1] : undefined}
             ref={titleRef}
           >
@@ -78,7 +78,7 @@ function SubtitleItem({ title, subtitle, onClick, ref }: SubtitleItemProps) {
 
         <div
           className={cn(
-            'shrink-0 px-1 text-foreground-500 dark:text-foreground-600',
+            'text-foreground-500 dark:text-foreground-600 shrink-0 px-1',
             'rotate-0 data-[open=true]:rotate-180',
             'transition-transform'
           )}

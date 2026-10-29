@@ -27,17 +27,10 @@
         "useExhaustiveDependencies": "off"
       },
       "nursery": {
-        "useSortedClasses": {
+        "useTailwindSortedClasses": {
           "fix": "safe",
-          "level": "on",
-          "options": {
-            "attributes": ["classNames"],
-            "functions": ["twMerge", "twJoin", "cn", "tv"]
-          }
+          "level": "on"
         }
-      },
-      "performance": {
-        "useTopLevelRegex": "on"
       },
       "style": {
         "useImportType": {
@@ -132,6 +125,10 @@
     "bracketSpacing": true,
     "expand": "auto",
     "useEditorconfig": true
+  },
+
+  "tailwind": {
+    "attributes": ["class", "className", "classNames"]
   },
 
   "javascript": {

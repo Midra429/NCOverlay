@@ -21,7 +21,7 @@ function App() {
         }}
       >
         {isActive && (
-          <div className="flex w-107 flex-col border-foreground-200 border-r-1">
+          <div className="border-foreground-200 flex w-107 flex-col border-r-1">
             {vod === '_local' && <PlayingVideo />}
 
             <DisplayedComments />

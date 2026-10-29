@@ -15,7 +15,7 @@ export function PositionControl({ compact, ...props }: PositionControlProps) {
   return (
     <div
       {...props}
-      className={cn('flex flex-col bg-content1', props.className)}
+      className={cn('bg-content1 flex flex-col', props.className)}
     >
       <MarkerButtons />
 

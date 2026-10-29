@@ -134,8 +134,8 @@ export function Directories({
                 ref={refCallbackFunction}
               >
                 <span className="flex flex-row items-center gap-2">
-                  <FolderIcon className="block in-data-[selected=true]:hidden size-4 shrink-0" />
-                  <FolderOpenIcon className="in-data-[selected=true]:block hidden size-4 shrink-0" />
+                  <FolderIcon className="block size-4 shrink-0 in-data-[selected=true]:hidden" />
+                  <FolderOpenIcon className="hidden size-4 shrink-0 in-data-[selected=true]:block" />
                   <span>{name}</span>
                 </span>
 

@@ -96,7 +96,7 @@ function ChannelCheckboxGroup({
             {id}
           </span>
 
-          <span className="line-clamp-1 text-small">{JIKKYO_CHANNELS[id]}</span>
+          <span className="text-small line-clamp-1">{JIKKYO_CHANNELS[id]}</span>
         </Checkbox>
       ))}
     </CheckboxGroup>

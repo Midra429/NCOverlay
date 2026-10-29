@@ -66,11 +66,11 @@ export function Input(props: Omit<Props, 'inputType'>) {
           }}
           value={value}
         >
-          <span className="line-clamp-2 text-small">{label}</span>
+          <span className="text-small line-clamp-2">{label}</span>
           {description && (
             <span
               className={cn(
-                'line-clamp-2 text-tiny',
+                'text-tiny line-clamp-2',
                 'text-foreground-500 dark:text-foreground-600'
               )}
             >

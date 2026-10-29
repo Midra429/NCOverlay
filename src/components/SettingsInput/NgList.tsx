@@ -72,7 +72,7 @@ function HeaderCell({ className, ...props }: CellProps) {
         'shrink-0 py-1.5',
         'bg-content2 text-content2-foreground',
         'border-divider border-b-1',
-        'font-semibold text-tiny',
+        'text-tiny font-semibold',
         'not-first:border-l-1',
         className
       )}
@@ -243,7 +243,7 @@ export function Input(props: Omit<Props, 'inputType'>) {
       >
         <Header />
 
-        <div className="flex flex-col bg-content1">
+        <div className="bg-content1 flex flex-col">
           {tmpValue.map((val, idx, ary) => {
             if (!val) return
 

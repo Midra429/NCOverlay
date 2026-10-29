@@ -43,7 +43,7 @@ const COMMENT_CELL_COMMAND_CLASSES: Record<string, CnReturn> = {
 
 const COMMENT_COMMAND_CLASSES: Record<string, CnReturn> = {
   // サイズ: 大
-  big: cn('font-bold text-[110%]'),
+  big: cn('text-[110%] font-bold'),
   // サイズ: 小
   small: cn('text-[75%]'),
   // 明朝体
@@ -158,7 +158,7 @@ function getCmtClassAndColor(commands: string[]) {
       cmtStyle.color = readableColor(cmtStyle.backgroundColor)
 
       cmtCmdClass.push(
-        cn('-m-px rounded-[5px] border-1 border-foreground-300 px-1')
+        cn('border-foreground-300 -m-px rounded-[5px] border-1 px-1')
       )
     }
   }

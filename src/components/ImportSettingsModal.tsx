@@ -93,7 +93,7 @@ export function ImportSettingsModal(props: ImportSettingsModalProps) {
         ref={inputRef}
       />
 
-      <div className="size-full bg-content1 p-2">
+      <div className="bg-content1 size-full p-2">
         <Textarea
           classNames={{
             base: 'size-full',

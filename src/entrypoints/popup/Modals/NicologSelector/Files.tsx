@@ -99,7 +99,7 @@ export function Files({ directoryName, disabledIds, setFileName }: FilesProps) {
                 <span>{formatDate(created)}</span>
               </span>
 
-              <span className="font-bold in-data-[selected=true]:text-primary-foreground">
+              <span className="in-data-[selected=true]:text-primary-foreground font-bold">
                 {name}
               </span>
             </Radio>

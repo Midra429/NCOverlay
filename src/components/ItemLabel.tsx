@@ -11,7 +11,7 @@ export function ItemLabel(props: ItemLabelProps) {
     <div
       className={cn(
         'flex flex-col gap-0.5',
-        'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-disabled'
+        'data-[disabled=true]:opacity-disabled data-[disabled=true]:pointer-events-none'
       )}
       data-disabled={props.isDisabled}
     >
@@ -20,7 +20,7 @@ export function ItemLabel(props: ItemLabelProps) {
       {props.description && (
         <span
           className={cn(
-            'whitespace-pre-wrap text-tiny',
+            'text-tiny whitespace-pre-wrap',
             'text-foreground-500 dark:text-foreground-600'
           )}
         >

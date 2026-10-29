@@ -187,7 +187,7 @@ export function SelectCommentFileModal(props: SelectCommentFileModalProps) {
         ref={inputRef}
       />
 
-      <div className="flex size-full flex-col gap-2 bg-content1 p-2">
+      <div className="bg-content1 flex size-full flex-col gap-2 p-2">
         <Textarea
           classNames={{
             base: 'size-full',
