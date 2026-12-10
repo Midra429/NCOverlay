@@ -1,4 +1,4 @@
-import type { EPGContent, EPGData, EPGProgram } from '.'
+import type { EPGData, EpgContent, EpgProgram } from '.'
 
 import { useEffect, useRef, useState } from 'react'
 import { Spinner, cn } from '@heroui/react'
@@ -42,10 +42,10 @@ export function TverEpg({ data, isLoading }: TverEpgProps) {
 
   const tverChIds = data?.contents.map((v) => v.tverChId) ?? []
 
-  const contents: EPGContent[] =
-    data?.contents.map<EPGContent>((content) => ({
+  const contents: EpgContent[] =
+    data?.contents.map<EpgContent>((content) => ({
       ...content,
-      programs: content.programs.map<EPGProgram>((program) => ({
+      programs: content.programs.map<EpgProgram>((program) => ({
         ...program,
         isDisabled: time <= program.endAt,
       })),

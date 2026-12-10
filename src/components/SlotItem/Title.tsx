@@ -1,3 +1,4 @@
+import type * as EpgV1 from '@midra/nco-utils/types/api/tver/epg/v1'
 import type { StateSlotDetail } from '@/ncoverlay/state'
 
 import { Link, cn } from '@heroui/react'
@@ -29,11 +30,11 @@ export function Title({ id, source, title, isSearch }: TitleProps) {
   const baseUrl = source ? BASE_URLS[source] : BASE_URLS.niconico
   const url = id && encodeURI(baseUrl + id)
   const prefix = title.match(PROGRAM_FLAG_REGEXP)?.[0]
-  const icon = {
-    new: prefix?.includes('🈟'),
-    last: prefix?.includes('🈡'),
-    revival: prefix?.includes('🈞'),
-  }
+  const icons = [
+    prefix?.includes('🈟') && 'new',
+    prefix?.includes('🈡') && 'last',
+    prefix?.includes('🈞') && 'revival',
+  ].filter(Boolean) as EpgV1.Icon[]
 
   const element = (
     <span
@@ -44,7 +45,7 @@ export function Title({ id, source, title, isSearch }: TitleProps) {
       title={overflow ? title : undefined}
       ref={ref}
     >
-      <ProgramIcons icon={icon} />
+      <ProgramIcons icons={icons} />
 
       <span>{title.replace(PROGRAM_FLAG_REGEXP, '')}</span>
     </span>

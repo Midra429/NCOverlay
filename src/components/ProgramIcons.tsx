@@ -1,4 +1,4 @@
-import type { Program as EPGv2Program } from '@midra/nco-utils/types/api/tver/callEPGv2'
+import type { Icon } from '@midra/nco-utils/types/api/tver/epg/v1'
 
 import { tv } from '@heroui/react'
 
@@ -21,25 +21,25 @@ const programIcon = tv({
 })
 
 export interface ProgramIconsProps {
-  icon: Partial<EPGv2Program['icon']>
+  icons: Icon[]
 }
 
-export function ProgramIcons({ icon }: ProgramIconsProps) {
+export function ProgramIcons({ icons }: ProgramIconsProps) {
   return (
     <>
-      {icon.revival && (
+      {icons.includes('revival') && (
         <span className={programIcon({ icon: 'revival' })} title="再放送">
           再
         </span>
       )}
 
-      {icon.new && (
+      {icons.includes('new') && (
         <span className={programIcon({ icon: 'new' })} title="新番組">
           新
         </span>
       )}
 
-      {icon.last && (
+      {icons.includes('last') && (
         <span className={programIcon({ icon: 'last' })} title="最終回">
           終
         </span>

@@ -6,9 +6,12 @@ import { parse } from '@midra/nco-utils/parse'
 import { MATCHES } from '@/constants/matches'
 import { logger } from '@/utils/logger'
 import { checkVodEnable } from '@/utils/extension/checkVodEnable'
+import { ncoApiProxy } from '@/proxy/nco-utils/api/extension'
 import { NCOPatcher } from '@/ncoverlay/patcher'
 
 import './style.css'
+
+const EP_PATH_REGEXP = /^\/episodes\/([a-z0-9]+)$/
 
 const vod: VodKey = 'tver'
 
@@ -24,58 +27,54 @@ async function main() {
   logger.log('vod', vod)
 
   const patcher = new NCOPatcher(vod, {
-    getInfo: async (nco) => {
-      const seriesTitleElem = document.body.querySelector<HTMLElement>(
-        'h2[class^="EpisodeDescription_seriesTitle_"]'
-      )
-      const titleElem = document.body.querySelector<HTMLElement>(
-        'h1[class^="EpisodeDescription_title_"]'
-      )
+    getInfo: async () => {
+      const episodeId = location.pathname.match(EP_PATH_REGEXP)?.[1]
 
-      const seriesTitleText = seriesTitleElem?.textContent
-      const episodeTitle = titleElem?.textContent
-
-      const seasonText = [
-        ...document.body.querySelectorAll(
-          'div[class^="episode-live-list-column_season"] div[class^="episode-row_title"]'
-        ),
-      ]
-        .find((v) => v.textContent === episodeTitle)
-        ?.closest('div[class^="episode-live-list-column_season"]')
-        ?.querySelector(
-          'span[class^="episode-live-list-column_title"]'
-        )?.textContent
-
-      const { title, season } = seriesTitleText
-        ? parse(
-            `${seriesTitleText} ${seasonText && seasonText !== '本編' ? `(${seasonText})` : ''} #0`
-          )
-        : {}
-      const parsed = parse(
-        `${title ?? ''} ${season?.text ?? ''} ${episodeTitle ?? ''}`
-      )
-
-      if (!parsed.title) {
-        parsed.title = title ?? null
-        parsed.titleStripped = parsed.title
-      }
-      if (parsed.isSingleEpisode && !parsed.episode && !parsed.subtitle) {
-        const { subtitle, subtitleStripped } = parse(
-          `タイトル #0 ${episodeTitle ?? ''}`
-        )
-
-        parsed.subtitle = subtitle
-        parsed.subtitleStripped = subtitleStripped
+      if (!episodeId) {
+        return null
       }
 
-      const duration = nco.video.duration ?? 0
+      const episodesV2 = await ncoApiProxy.tver.episodesV2(episodeId)
 
-      logger.log('parsed', parsed)
+      logger.log('tver.episodesV2', episodesV2)
+
+      if (!episodesV2) {
+        return null
+      }
+
+      const { episode, season, series } = episodesV2
+
+      if (season.title === 'ダイジェスト・予告') {
+        return null
+      }
+
+      let workTitle = series.title
+
+      const titleSeason = parse(`${series.title} #0`).season
+      if (
+        !titleSeason &&
+        season.title !== '本編' &&
+        !series.title.includes(season.title)
+      ) {
+        workTitle += ' ' + season.title
+      }
+
+      let episodeTitle = episode.title
+
+      const parsedEp = parse(`タイトル ${episode.title}`)
+      if (parsedEp.isSingleEpisode && !parsedEp.episode) {
+        episodeTitle = `第${episode.index_no}話 ` + episodeTitle
+      }
+
+      const duration = episode.duration
+
+      logger.log('workTitle', workTitle)
+      logger.log('episodeTitle', episodeTitle)
       logger.log('duration', duration)
 
-      return parsed.title
+      return workTitle
         ? {
-            input: parsed,
+            input: `${workTitle} ${episodeTitle}`,
             duration,
           }
         : null

@@ -1,5 +1,5 @@
 import type { StateSlotDetailJikkyo } from '@/ncoverlay/state'
-import type { EPGContent, EPGData, EPGProgram } from '.'
+import type { EPGData, EpgContent, EpgProgram } from '.'
 
 import {
   Divider,
@@ -22,7 +22,7 @@ import { SlotItem } from '@/components/SlotItem'
 import { COLUMN_WIDTH, ROW_HEIGHT } from './TverEpg'
 
 export interface ProgramContentProps {
-  program: EPGProgram
+  program: EpgProgram
   bgColor: [light: string, dark: string]
 }
 
@@ -84,7 +84,7 @@ export function ProgramContent({ program, bgColor }: ProgramContentProps) {
 
           {/* タイトル */}
           <span className="pt-1 pr-1 font-semibold">
-            <ProgramIcons icon={program.icon} />
+            <ProgramIcons icons={program.icons} />
 
             <span>{program.title}</span>
           </span>
@@ -100,8 +100,8 @@ export function ProgramContent({ program, bgColor }: ProgramContentProps) {
 }
 
 export interface ProgramPopoverProps {
-  tverChId: EPGContent['tverChId']
-  program: EPGProgram
+  tverChId: EpgContent['tverChId']
+  program: EpgProgram
 }
 
 export function ProgramPopover({ tverChId, program }: ProgramPopoverProps) {
@@ -109,14 +109,14 @@ export function ProgramPopover({ tverChId, program }: ProgramPopoverProps) {
 
   const ids = stateSlotDetails?.map((v) => v.id) ?? []
 
-  const { title, description, startAt, endAt, icon } = program
+  const { title, description, startAt, endAt, icons } = program
 
   const id = `${tverJikkyoChIdMap.get(tverChId)!}:${startAt}-${endAt}` as const
 
   const slotTitle = [
-    icon.revival && '🈞',
-    icon.new && '🈟',
-    icon.last && '🈡',
+    icons.includes('revival') && '🈞',
+    icons.includes('new') && '🈟',
+    icons.includes('last') && '🈡',
 
     description && normalize(description).includes(normalize(title))
       ? description
@@ -131,7 +131,7 @@ export function ProgramPopover({ tverChId, program }: ProgramPopoverProps) {
     id,
     status: 'pending',
     info: {
-      id: program.id ?? null,
+      id: null,
       source: 'tver',
       title: slotTitle,
       duration: endAt - startAt,
@@ -154,7 +154,7 @@ export function ProgramPopover({ tverChId, program }: ProgramPopoverProps) {
     >
       {title && (
         <span className="font-semibold">
-          <ProgramIcons icon={program.icon} />
+          <ProgramIcons icons={program.icons} />
 
           <span>{title}</span>
         </span>
@@ -183,8 +183,8 @@ export function ProgramPopover({ tverChId, program }: ProgramPopoverProps) {
 export interface ProgramCellProps {
   date: EPGData['date']
   genre: EPGData['genre']
-  tverChId: EPGContent['tverChId']
-  program: EPGProgram
+  tverChId: EpgContent['tverChId']
+  program: EpgProgram
 }
 
 export function ProgramCell({
