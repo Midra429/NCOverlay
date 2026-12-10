@@ -17,7 +17,6 @@ export default defineConfig({
     const permissions: UserManifest['permissions'] = [
       'storage',
       'unlimitedStorage',
-      'tabs',
       'contextMenus',
       'clipboardWrite',
       'clipboardRead',
