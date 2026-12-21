@@ -81,17 +81,10 @@ async function main() {
         return null
       }
 
-      const titleWrapperElem = document.body.querySelector<HTMLElement>(
-        'div:has(> p:first-child):has(> h1:last-child:nth-child(2))'
-      )
       const serviceBadgeElem =
-        titleWrapperElem?.nextElementSibling?.querySelector<HTMLImageElement>(
-          'img[src^="https://imgu.web.nhk/common/broadcastservice/bs/"]'
+        jsonElem.parentElement?.querySelector<HTMLImageElement>(
+          'script[type="application/ld+json"] + div img[src^="https://imgu.web.nhk/common/broadcastservice/bs/"]'
         )
-
-      if (!titleWrapperElem) {
-        return null
-      }
 
       tvEpisode = JSON.parse(jsonElem.textContent) as TvEpisode
 
@@ -100,11 +93,8 @@ async function main() {
       const starttimeMs = new Date(tvEpisode.releasedEvent.startDate).getTime()
       const endtimeMs = new Date(tvEpisode.releasedEvent.endDate).getTime()
 
-      const seriesTitleElem = titleWrapperElem.querySelector('p')!
-      const titleElem = titleWrapperElem.querySelector('h1')!
-
-      const seriesTitle = seriesTitleElem.textContent
-      let title = titleElem.textContent
+      const seriesTitle = tvEpisode.partOfSeries.name['@value']
+      let title = tvEpisode.name['@value']
 
       const serviceId = serviceBadgeElem?.src.match(
         BADGE_URL_SERVICE_ID_REGEXP
